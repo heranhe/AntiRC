@@ -519,10 +519,14 @@ private final class FakeNavigationAction: WKNavigationAction {
 }
 
 private final class FakeFrameInfo: WKFrameInfo {
+    /// 新版 WebKit 的 -[WKFrameInfo dealloc] 会 CFRetain 内部对象，伪造实例没有该对象会触发 SIGTRAP。
+    /// 测试中让伪造帧常驻，避免进入 dealloc。
+    private static var retained: [FakeFrameInfo] = []
     private let fakeRequest: URLRequest
     init(url: URL) {
         fakeRequest = URLRequest(url: url)
         super.init()
+        Self.retained.append(self)
     }
     override var request: URLRequest { fakeRequest }
     override var isMainFrame: Bool { true }

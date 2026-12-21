@@ -26,6 +26,10 @@
 	<false/>
 	<key>NSCameraUsageDescription</key>
 	<string>需要访问相机以扫描 Antigravity 远程控制连接二维码</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>需要访问麦克风以便在 Antigravity 远程控制中使用语音输入</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>需要使用语音识别以便将你的语音转换为文字输入</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>需要本地网络权限以连接并控制局域网内的 Antigravity 服务</string>
 	<key>NSAppTransportSecurity</key>
